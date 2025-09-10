@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gerador de Paleta de Cores</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 20px;
+  }
+  .paleta {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .cor {
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: 2px solid #000000;
+  }
+</style>
+</head>
+<body>
+
+<h1>Gerador de Paleta de Cores Aleatória</h1>
+<div class="paleta" id="paleta">
+  <!-- Blocos de cor aqui -->
+</div>
+
+<script>
+// Função para gerar cor hexadecimal aleatória
+function gerarCorHex() {
+  const hex = Math.floor(Math.random() * 0xffffff).toString(16);
+  return '#' + hex.padStart(6, '0'); // Garantir 6 dígitos
+}
+
+// Função que cria e atualiza os 5 blocos de cor
+function gerarPaleta() {
+  const paleta = document.getElementById('paleta');
+  paleta.innerHTML = '';  // Limpa os blocos antigos
+  
+  for (let i = 0; i < 5; i++) {
+    const cor = gerarCorHex();
+    const divCor = document.createElement('div');
+    divCor.classList.add('cor');
+    divCor.style.backgroundColor = cor;
+    divCor.title = cor;  // Mostra o código hexadecimal ao passar o mouse
+    
+    // Muda a cor daquele bloco ao clicar nele
+    divCor.addEventListener('click', () => {
+      const novaCor = gerarCorHex();
+      divCor.style.backgroundColor = novaCor;
+      divCor.title = novaCor;
+    });
+    
+    paleta.appendChild(divCor);
+  }
+}
+
+// Chama a função inicialmente para mostrar as cores
+gerarPaleta();
+
+// Evento para detectar barra de espaço e gerar nova paleta
+document.addEventListener('keydown', (event) => {
+  if(event.code === 'Space'){
+    event.preventDefault(); // evitar scroll da página
+    gerarPaleta();
+  }
+});
+</script>
+
+</body>
+</html>
